@@ -1,0 +1,27 @@
+{
+  "name": "syncdoc-server",
+  "private": true,
+  "type": "commonjs",
+  "scripts": {
+    "dev": "nodemon server.js",
+    "start": "node server.js",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "axios": "latest",
+    "bcryptjs": "latest",
+    "cors": "latest",
+    "dotenv": "latest",
+    "express": "latest",
+    "jsonwebtoken": "latest",
+    "mongodb-memory-server": "^12.1.0",
+    "mongoose": "latest",
+    "socket.io": "latest",
+    "ws": "latest",
+    "y-websocket": "1.5.0",
+    "yjs": "latest"
+  },
+  "devDependencies": {
+    "nodemon": "latest"
+  }
+}
