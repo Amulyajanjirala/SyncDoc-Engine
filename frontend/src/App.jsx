@@ -2,8 +2,8 @@ import React, { useEffect, useState } from 'react';
 import { Navigate, Route, Routes, useNavigate } from 'react-router-dom';
 import api from './services/api';
 import AuthPage from './pages/AuthPage';
-import Dashboard from './pages/Dashboard';
-import EditorPage from './pages/EditorPage';
+import DashboardRedesign from './pages/DashboardRedesign';
+import DocumentEditorPage from './pages/DocumentEditorPage';
 
 export default function App() {
   const [user, setUser] = useState(null);
@@ -16,7 +16,7 @@ export default function App() {
   if (loading) return <div className="loading-screen">Loading SyncDoc...</div>;
   return <Routes>
     <Route path="/auth" element={user ? <Navigate to="/" /> : <AuthPage onAuth={setUser}/>} />
-    <Route path="/" element={user ? <Dashboard user={user} onLogout={() => { localStorage.removeItem('syncdoc_token'); setUser(null); }} /> : <Navigate to="/auth"/>} />
-    <Route path="/documents/:id" element={user ? <EditorPage user={user}/> : <Navigate to="/auth"/>} />
+    <Route path="/" element={user ? <DashboardRedesign user={user} onLogout={() => { localStorage.removeItem('syncdoc_token'); setUser(null); }} /> : <Navigate to="/auth"/>} />
+    <Route path="/documents/:id" element={user ? <DocumentEditorPage user={user}/> : <Navigate to="/auth"/>} />
   </Routes>;
 }

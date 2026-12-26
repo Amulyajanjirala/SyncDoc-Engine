@@ -9,8 +9,21 @@ async function chat(messages) {
   try {
     const response = await axios.post(
       process.env.NVIDIA_API_URL || 'https://integrate.api.nvidia.com/v1/chat/completions',
-      { model: process.env.NVIDIA_MODEL || 'meta/llama-3.1-70b-instruct', messages, temperature: 0.2, max_tokens: 1024 },
-      { headers: { Authorization: `Bearer ${process.env.NVIDIA_API_KEY}`, 'Content-Type': 'application/json' }, timeout: 45000 }
+      {
+        model: process.env.NVIDIA_MODEL || 'meta/llama-3.3-70b-instruct',
+        messages,
+        temperature: 0.2,
+        max_tokens: 1024,
+        stream: false,
+      },
+      {
+        headers: {
+          Authorization: `Bearer ${process.env.NVIDIA_API_KEY}`,
+          'Content-Type': 'application/json',
+          Accept: 'application/json',
+        },
+        timeout: 45000,
+      }
     );
     return response.data?.choices?.[0]?.message?.content || '';
   } catch (error) {
